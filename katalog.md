@@ -1,89 +1,70 @@
-# Projekty a technická praxe
+# Projekty Hany Dočekalové
 
-[Hana Dočekalová](README.md) · [English](README.en.md) · [Doprovodné PDF](Hana_Docekalova_portfolio.pdf) · [Napište mi](mailto:h.docekalova@docky.cz)
+[Profil](README.md) · [Portfolio v PDF](Hana_Docekalova_portfolio.pdf) · [AmiHaTech](https://github.com/DockyH/amihatech) · [Kontakt](mailto:h.docekalova@docky.cz)
 
-**Kam jít podle toho, co vás zajímá**
+## Vybrané projekty
 
-- **AI a automatizace** · [Jak vedu vývoj s agenty](pripady/ai.md) → [Kontrola simulovaného výstupu AI](https://github.com/DockyH/kalkulacka-zaloh-demo/blob/main/automatizace/README.md) → [Automatizované vydání](pripady/web.md)
-- **Návrh řešení** · [Docházka](https://github.com/DockyH/dochazka-pro-mzdy) → [Přepravní doklady](https://github.com/DockyH/prepravni-doklady) → [Dog Health](pripady/dog-health.md)
-- **Kód a provoz** · [Původní Python](pripady/python.md) → [Linux a Windows](https://github.com/DockyH/linux-server-case-study) → [Zálohy a zkouška obnovy](pripady/zazemi.md)
+### Dog Health
 
-## Hlavní projekty
+Vlajková aplikace AmiHaTech pro dlouhodobou péči o psy. Propojuji v ní sledování příznaků, vývoj měřených hodnot, léčbu a výsledky vyšetření. K porovnání období slouží grafy a analýza dat. Součástí návrhu je rozpoznávání údajů z veterinárních zpráv, plán péče s připomínkami v kalendáři telefonu, práce bez připojení a sdílení s rodinou, veterinářem nebo člověkem, který psa hlídá.
 
-### 01 · Docházka pro mzdové podklady
+**Mobilní aplikace ve vývoji** · React Native, Expo, TypeScript, Next.js, PostgreSQL  
+[Ukázky rozhraní](https://github.com/DockyH/amihatech/blob/main/produkty/dog-health.md) · [Návrh a kontrola výsledku](pripady/dog-health.md) · [Zálohy a zkouška obnovy](pripady/zazemi.md)
 
-**Interní systém používaný v praxi · samostatné veřejné demo s fiktivními daty**
+### Linux a správa webového serveru
 
-Od plánování směn jsem se dostala k návrhu osobního portálu, pravidel pro různé úvazky a dvou výstupů v Excelu. Podklady se několik měsíců používaly při zpracování mezd. Na modelovém příkladu ukazuji, jak odlišit dvojí záznam téže události od dvou různých událostí.
+V rámci Linux Akademie jsem ve VirtualBoxu nastavila Ubuntu Server, přístup přes SSH a webový server Apache s PHP. Z Windows jsem postupně ověřila síťové spojení, přístup klíčem a správný obsah stránky na portu 8081.
 
-[Studie a offline aplikace](https://github.com/DockyH/dochazka-pro-mzdy) · [Vzorový sešit](https://github.com/DockyH/dochazka-pro-mzdy/blob/main/ukazky/Dochazka-A01.xlsx) · [Rozbor nesouladu ve výkazu](pripady/hlaseni.md)
+[Ubuntu Server a ověření z Windows](https://github.com/DockyH/linux-server-case-study) · [Kontrola v Bashi](https://github.com/DockyH/linux-server-case-study/blob/main/overeni.sh)
 
-### 02 · Energie od vstupních údajů po výši zálohy
+### DogTrip Česko
 
-**Pracovní kalkulačky používané kolegy · navazující vlastní aplikace · omezené veřejné demo**
+Jak vybrat okruh s ohledem na to, co pes zvládne? V seznamu rozlišuji délku trasy, vzdálenost na start a známé překážky. Uložený výlet musí dávat smysl i mimo dosah mobilního signálu.
 
-Práci s cenou energie, distribucí a stálými platbami jsem převedla do formuláře s rozpadem nákladů. V současném řešení je výpočet v TypeScriptu oddělený od rozhraní v Reactu. Veřejná verze zpřístupňuje pouze vybrané sazby a pásma.
+**Webová aplikace v soukromé zkoušce** · 259 okruhů v testovaném katalogu  
+[Mapa a výsledek zkoušky](pripady/dogtrip.md) · [Jak rozděluji práci mezi AI agenty](pripady/ai.md)
 
-[Živá kalkulačka](https://www.docky.cz/demo/kalkulacka-energii/) · [Co se používalo v práci](https://github.com/DockyH/kalkulacka-zaloh-demo) · [Kontrola údajů z AI](https://github.com/DockyH/kalkulacka-zaloh-demo/blob/main/automatizace/README.md)
+## Nástroje pro pracovní provoz
 
-### 03 · Dog Health
+### Kalkulačky energií
 
-**Vlastní produkt AmiHaTech ve vývoji · interní verze pro Android**
+V práci jsem lidem vysvětlovala, proč se jim mění záloha na energie. Nástroje, které jsem si k tomu navrhla, začali používat i kolegové. V navazující aplikaci odděluji cenu energie, distribuci a stálé platby.
 
-Rozhoduji o tom, jak má aplikace spojovat záznamy majitele se zprávami z ordinace. Propojuji požadavky na mobilní rozhraní, API, databázi a uchování originálů. Na telefonu jsem ověřila historii a graf hmotnosti. U importu řeším potvrzení správného profilu i data.
+**Veřejné demo s modelovými cenami** · React, TypeScript, Vitest, Playwright  
+[Spustit demo](https://www.docky.cz/demo/kalkulacka-energii/) · [Ověření mezních hodnot](https://github.com/DockyH/kalkulacka-zaloh-demo) · [Výkup přetoků a smluvní pokuty](pripady/energie.md)
 
-[Moje produktová rozhodnutí](pripady/dog-health.md) · [Skutečné rozhraní a návrh importu](https://github.com/DockyH/amihatech/blob/main/produkty/dog-health.md) · [Obnova dokumentů](pripady/zazemi.md)
+### Docházka a podklady pro mzdy
 
-### 04 · DogTrip Česko
+Ke společnému plánu směn jsem pro tým navrhla osobní evidenci času. Výkazy v Excelu se několik měsíců používaly při zpracování mezd. Ve veřejném demu si můžete vyzkoušet, jak opravit překryv absence s odpracovanou dobou.
 
-**Nová webová aplikace ve vývoji · soukromá zkouška verze 4.1 RC2**
+**Interní systém z praxe** · samostatné veřejné demo s fiktivními daty  
+[Otevřít studii a demo](https://github.com/DockyH/dochazka-pro-mzdy) · [Ukázka výkazu v Excelu](https://github.com/DockyH/dochazka-pro-mzdy/blob/main/ukazky/Dochazka-A01.xlsx) · [Rozbor chyby](pripady/hlaseni.md)
 
-Krátký výlet může zhatit i pár schodů. Proto má být informace o překážkách vidět při výběru. Řešila jsem také návrat na předchozí výběr, opakované uložení a použití bez připojení. Dřívější letní plánovač v Macaly patří k historii projektu.
+### Přepravní doklady z telefonu
 
-[Od připomínky k chování aplikace](pripady/dogtrip.md) · [Příklad výběru okruhu](https://github.com/DockyH/amihatech/blob/main/produkty/dogtrip.md)
+Řidič odešle snímek a ztratí signál. Jak má kancelář přijmout jen jediný doklad, když odeslání zopakuje? Navrhla jsem oddělené potvrzení přijetí originálu a stav záložní kopie.
 
-### 05 · docky.cz a automatizace vydání
+**Anonymizovaný prototyp** · spustitelný model opakovaného požadavku v Pythonu a SQLite  
+[Postup řidiče a kanceláře](https://github.com/DockyH/prepravni-doklady) · [Kód v Pythonu](https://github.com/DockyH/prepravni-doklady/blob/main/potvrzeni.py)
 
-**Veřejný web v provozu · sestavení a nasazení přes GitHub Actions**
+## Automatizace a infrastruktura
 
-Na webu kombinuji portfolio, odborný blog a demo vyvíjené zvlášť. Při změně článku musí zůstat funkční i kalkulačka. Vydání spojuje konkrétní verze obou projektů a před zápisem zálohuje soubory.
+- **[Vydávání webu docky.cz](pripady/web.md)** · GitHub Actions sestaví dvě vybrané revize, zkontroluje je, zazálohuje dosavadní web a nasadí výsledek. [Otevřít web](https://www.docky.cz/)
+- **[Převod údajů ze zprávy do výpočtu](https://github.com/DockyH/kalkulacka-zaloh-demo/blob/main/automatizace/README.md)** · Na pěti simulovaných odpovědích AI ukazuji, jak odhalit záměnu měsíce za rok před předáním dat do JSON.
+- **[Správce úkolů v Pythonu](pripady/python.md)** · Můj program z kurzu a ukázka, proč může zadání nuly smazat poslední položku.
 
-[Živý web](https://www.docky.cz/) · [Nasazení a návrat](pripady/web.md) · [Rozdíl mezi obnovou souborů a databáze](pripady/zazemi.md)
+## Praxe a vzdělání
 
-### 06 · Přepravní doklady z telefonu
+Pracovala jsem v zákaznické podpoře, na Service Desku L1 a v energetickém backoffice. V systému Jira jsem vyhodnocovala požadavky a předávala incidenty technikům. Z provozu znám také SAP a správu systému Daktela.
 
-**Anonymizovaný funkční prototyp v testovacím prostředí**
+**Analýza požadavků a návrh aplikací** · U [Dog Health](pripady/dog-health.md) ukazuji, jak se z jediné otázky o vývoji potíží stane pravidlo pro zadávání a vyhodnocování dat.
 
-Rozdělila jsem příjem dokumentu na práci řidiče a kanceláře. Přijetí originálu a výsledek záložního kopírování potřebují vlastní stav. Součástí studie je nový spustitelný model opakovaného odeslání v Pythonu a SQLite.
+**Manuální testování a přejímka** · Pro [Docházku](pripady/hlaseni.md) jsem popsala, jak zopakovat nesoulad ve výkazech. U [DogTripu](pripady/ai.md) převádím situace z terénu na testovací scénáře a akceptační kritéria. V Testing Akademii jsem si vyzkoušela i testování API v Postmanu.
 
-[Studie a scénáře](https://github.com/DockyH/prepravni-doklady) · [Kód modelu](https://github.com/DockyH/prepravni-doklady/blob/main/potvrzeni.py)
+**Samostudium** · Na vlastních projektech si průběžně rozšiřuji znalosti Linuxu, automatizace a práce s AI. V kurzu Pythonu jsem si sama napsala správce úkolů. Po smazání úkolu se seznam přečísluje. Když jsem později řešila příjem dokladů, potřebovala jsem poznat stejné odeslání i při výpadku spojení. Tam už musí mít požadavek stálý identifikátor.
 
-## Další práce a technické zkušenosti
+[Správce úkolů a práce s pořadím](pripady/python.md) · [Opakovaný přenos dokladu](https://github.com/DockyH/prepravni-doklady)
 
-**[Python · správce úkolů](pripady/python.md)** — Vlastní program z kurzu, březen 2025. Smyčka, vstupy, seznam slovníků, výpis a bezpečný výběr položky podle pořadí.
+**Kurzy ENGETO** · Junior Linux Administrator (2026), AI Masterclass (2026), Junior Tester (2025)
 
-**[Výkup přetoků z fotovoltaiky](pripady/energie.md)** — Historický webový nástroj. Příjem z dodané elektřiny a součet měsíčních poplatků vysvětlují, proč může výsledek přejít z plusu do minusu.
-
-**[Odhad smluvní pokuty](pripady/energie.md)** — Historický webový nástroj. Datum, zbývající spotřeba a rozdílné vstupy pro domácnost a firmu. Odkaz na původní výpočet je ve studii.
-
-**Starší kalkulačka záloh a samostatná HTML evidence docházky** — První jednoúčelové verze. [Současná kalkulačka](https://www.docky.cz/projekty/kalkulacka-energii) a [studie interního systému](https://github.com/DockyH/dochazka-pro-mzdy/blob/main/Pripadova-studie.md) ukazují, co obnáší práce s více vstupy a rolemi. Starší evidence je samostatný projekt.
-
-**[Linux, Windows a síť](https://github.com/DockyH/linux-server-case-study)** — Dokončený projekt ENGETO. Ve VirtualBoxu jsem zprovoznila Ubuntu Server, přístup klíčem přes SSH a Apache s PHP. Z Windows jsem rozlišila dostupnost stroje od správné odpovědi webu. [Šest snímků z projektu](https://www.docky.cz/projekty/linux-server)
-
-**[AmiHaTech a technické zázemí](pripady/zazemi.md)** — Průběžná správa vlastních projektů. Pro web, databázi a přílohy řeším různé podmínky obnovy. [Pohled na produkty](https://github.com/DockyH/amihatech)
-
-**[Práce s AI agenty](pripady/ai.md)** — Rozdělení práce mezi návrh, implementaci a nezávislou kontrolu. U pravidelné kontroly webu určuji, které odchylky mají vést k upozornění.
-
-**Service Desk L1 a energetický backoffice** — Zkušenost z pracovního provozu. V Jiře jsem evidovala požadavky a předávala incidenty. Při návrhu nástrojů si hlídám, co musí další člověk z podkladů poznat, aby mohl pokračovat. [Příklad technického předání](pripady/hlaseni.md)
-
-## Jak vysvětluji technická témata
-
-- [Jak pracuji s AI agenty](https://www.docky.cz/blog/openai-dots-kdyz-ai-prestane-cekat-na-zadani) · Kdy je automatické upozornění užitečné a kdy přijde pozdě.
-- [Co se při výpadku cloudové služby dá zjistit](https://www.docky.cz/blog/microsoft-nefunguje-zavolejte-nasemu-ajtakovi) · Diagnostika, závislosti a obnova.
-- [Když deset není deset](https://www.docky.cz/blog/kdyz-deset-neni-deset) · Jak souvisí číselné soustavy s adresami a oprávněními.
-
-## Vzdělání a praxe v kurzech
-
-V průběhu roku 2025 jsem při studiu Pythonu sama psala programy. Absolvovala jsem také kurzy ENGETO **Junior Tester** (25. 7. 2025), **AI Masterclass** (21. 1. 2026) a **Junior Linux Administrator** (26. 1. 2026). [Cesta do IT a certifikáty](https://www.docky.cz/#journey)
-
-[Zpět na profil](README.md) · [Kontakt](mailto:h.docekalova@docky.cz)
+[Hana Dočekalová](README.md) · [h.docekalova@docky.cz](mailto:h.docekalova@docky.cz)

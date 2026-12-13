@@ -1,34 +1,73 @@
-# Dog Health | Ke kterému psovi patří zpráva?
+# Dog Health · Jak se mění zdravotní stav psa v čase
 
-**Vlastní produkt AmiHaTech · interní verze pro Android**
+**Vlajková aplikace AmiHaTech** · Návrh produktu, analýza dat, vedení vývoje s AI a přejímka
 
-Pod značkou AmiHaTech vyvíjím mobilní zdravotní kartu psa. Propojuji záznamy majitele s návštěvami ordinace a původní dokumentací. Při návrhu rozhoduji, které údaje se dají převzít ze zprávy, co musí potvrdit člověk a co má zůstat dostupné při výměně telefonu.
+Když mi veterinář doporučil sledovat u mého psa několik hodnot, začala jsem přemýšlet, co budu potřebovat při další kontrole. Kdy se potíže objevily poprvé? Jak často se vracely? Co se v té době změnilo v léčbě a co ukázala vyšetření?
 
-V domácnosti se dvěma psy se dá při ukládání zprávy snadno přehlédnout, který profil je právě otevřený. A v dokumentu může být datum návštěvy i datum další kontroly. Proto v návrhu importu musí majitel před zařazením vidět psa, druh dokumentu i datum a mít možnost údaje opravit.
+Z téhle zkušenosti vychází Dog Health. Vyvíjím mobilní aplikaci pro dlouhodobou péči o psy, zvlášť pro domácnosti, které řeší chronické onemocnění. Při návrhu vycházím z toho, že majitel zná běžný den svého psa, veterinář má výsledky vyšetření a o každodenní péči se často dělí několik lidí.
 
-V interní verzi jsem na telefonu ověřila historii péče a graf hmotnosti. [Skutečné rozhraní s modelovými daty](https://www.docky.cz/projekty/dog-health) ukazuje podobu zdravotní karty. Následující scénář je moje podmínka pro přijetí změny v práci s dokumenty.
+[Ukázky rozhraní a sdílení péče](https://github.com/DockyH/amihatech/blob/main/produkty/dog-health.md) · [Moje další projekty](../katalog.md)
 
-## Jak spolu mají části řešení pracovat
+## Ubylo potíží, nebo jen záznamů?
 
-- **Mobilní aplikace** ukáže původní zprávu vedle převzatých polí. Dokud je majitel nepotvrdí, údaje patří do návrhu.
-- **API a databáze** musí při potvrzení zachovat vazbu mezi zvoleným profilem, událostí a dokumentem. Přepnutí obrazovky nesmí změnit příjemce rozpracovaného záznamu bez vědomí uživatele.
-- **Úložiště souborů** musí umožnit znovu získat originál. I při správném datu a názvu by samotný zápis v databázi nestačil.
+Při návrhu grafů potřebuji vědět, co přesně číslo znamená. V následujícím modelovém příkladu porovnávám dva stejně dlouhé úseky před změnou léčby a po ní. Počítám dny, kdy majitel pozoroval stejný příznak. Pokud ho během jednoho dne zaznamená třikrát, pořád je to jeden den.
 
-## Jak bych ověřila dvě zařízení a dva profily
+![Modelový příklad. Za prvních 14 dní bylo 6 dnů s potížemi a 8 bez potíží. Za druhých 14 dní byly 3 dny s potížemi, 6 bez nich a 5 dní bez záznamu.](../obrazky/portfolio/srovnani-obdobi.png)
 
-**Příprava** · profily Milo a Nora, fiktivní dokument pro Mila. Datum zprávy 12. ledna, příští kontrola 26. ledna. Před zahájením si uložím kontrolní otisk původního souboru.
+Na první pohled klesl počet dní s potížemi ze šesti na tři. Ve druhém období ale chybí pět dní pozorování. Skutečný počet proto může být **od tří do osmi**. Z těchto údajů samotných nelze říct, jestli se potíže objevovaly méně často.
 
-| Krok | Co budu kontrolovat |
-|---|---|
-| Otevřu Noru a přidám zprávu pro Mila. | Ještě před uložením vidím zvolený profil a mohu chybu opravit nebo import opustit. |
-| Vyberu Mila a opravím navržené datum. | 12. ledna patří ke zprávě. Budoucí kontrola nesmí datum zprávy přepsat. |
-| Potvrdím a přepnu zpět na Noru. | V její historii se dokument neobjeví. U Mila je právě jeden záznam. |
-| Po synchronizaci otevřu Mila na druhém čistém zařízení. | Otevře se původní soubor. Porovnám jeho otisk, ne jen název nebo náhled. |
+**Co to mění v návrhu?** Už při zadávání potřebuji odlišit den bez potíží od dne bez pozorování. V grafu chci ukázat i mezery. Při změně období se musí přepočítat počet sledovaných dní i počet dní bez údajů.
 
-Pokud na druhém zařízení vidím pouze náhled, výsledek bych nepřevzala. K hlášení přidám verzi klienta a API, postup, očekávaný výsledek a stav synchronizace. Dokument s osobními údaji do hlášení nepatří.
+*Modelová ukázka pro portfolio používá smyšlená data. Ilustruje pravidlo pro práci s neúplnými údaji.*
 
-## Moje odpovědnost
+## Jak propojuji události
 
-Určuji pořadí funkcí, chování při chybě a přejímací podmínky. Při implementaci a přípravě automatizovaných testů pracuji s Codexem a dalšími nástroji AI. Projekt používá React Native a Expo pro mobil, Next.js pro API a PostgreSQL pro data. Při testování rozlišuji, co uloží telefon, co vrátí server a jestli lze získat původní přílohu.
+U každého psa vedu zvlášť pozorování z domova, měření, návštěvy ordinace, nálezy a průběh léčby. V jednom pohledu na časovou osu má být vidět, co se stalo před konkrétní kontrolou i po ní. U veterinárního nálezu zachovávám odkaz na původní zprávu.
 
-[Jak navrhuji obnovu](zazemi.md) · [Pohled majitele psa](https://github.com/DockyH/amihatech/blob/main/produkty/dog-health.md) · [Katalog projektů](../katalog.md) · [Hana Dočekalová](../README.md)
+<img src="../obrazky/portfolio/dog-health.png" width="320" alt="Milova zdravotní karta. Domácí pozorování ze 14. října a o dva dny později návštěva s připojenou zprávou.">
+
+*Zdravotní karta s modelovými údaji. U každé události je vidět zdroj.*
+
+## Jedna zpráva, tři různá data
+
+Vyšetření proběhlo 12. ledna, zprávu majitel vyfotil 15. ledna a na další kontrolu má přijít 26. ledna. Kdyby aplikace převzala první datum, které v souboru najde, mohla by změnit průběh historie nebo poslat připomínku ve špatný den.
+
+Proto při importu fotografie nebo PDF odděluji rozpoznání textu od potvrzení údajů. Majitel porovná návrh s originálem a zkontroluje psa, typ zprávy a datum. Nález patří do historie k 12. lednu. Budoucí kontrola má své místo v kalendáři telefonu s připomínkou. Pokud se text nepodaří přečíst, chci zachovat možnost ručního zařazení.
+
+## Kdo potřebuje jaké informace
+
+| Situace | Co má majitel k dispozici nebo může předat |
+| --- | --- |
+| Péče v domácnosti | Společný plán, připomínky a přehled, co už kdo udělal a co zbývá. |
+| Odborná kontrola | Vývoj potíží ve vybraném období, změny léčby, grafy a původní výsledky vyšetření. |
+| Víkendové hlídání | Denní režim, důležitá omezení, alergie a kontakty pro případ nouze. |
+
+Rozsah sdílení navrhuji podle účelu. O tom, co komu předá, rozhoduje majitel. U domácnosti s více psy musí být i po přepnutí profilu zřejmé, čí údaje člověk právě sdílí.
+
+## Jak kontroluji výsledek práce s AI
+
+V jednom reportu jsem četla, že zkušební importy prošly. Na vlastním telefonu jsem přitom nedokázala načíst ani fotku, ani PDF. Při dalším ověřování se podařilo problém zopakovat po obnovení účtu, když ještě nebyl vybraný pes.
+
+Z toho vychází moje podmínka pro převzetí. Kontrola začíná výběrem souboru v telefonu. Končí až ve chvíli, kdy se u správného psa otevře stejný originál i na jiném zařízení.
+
+<details>
+<summary>Jak bych zkontrolovala dva profily a dva telefony</summary>
+
+Pracuji s fiktivní zprávou pro Mila, otevřenou kartou Nory a předem známým kontrolním otiskem souboru.
+
+| Krok | Co ověřuji |
+| --- | --- |
+| Z karty Nory vyberu Milovu zprávu. | Před uložením vidím profil, mohu ho změnit nebo import ukončit. |
+| Opravím navržené datum. | U vyšetření zůstane 12. leden. Termín kontroly se s ním nesloučí. |
+| Uložím zprávu a přepnu zpět na Noru. | Dokument je jen u Mila a v historii se objeví jednou. |
+| Po synchronizaci otevřu Mila na druhém zařízení bez místních dat. | Otevřu všechny stránky PDF a porovnám kontrolní otisk s originálem. |
+
+</details>
+
+## Co musí zajistit mobilní aplikace a server
+
+Mobilní část stavím na React Native, Expo a TypeScriptu. Při práci bez signálu potřebuji zachovat lokální záznamy i originály. Při opětovném připojení řeším, jak rozpoznat změny ze dvou zařízení a jak uživateli ukázat rozdíl mezi nimi.
+
+Serverová část používá verzované API v Next.js, Prismu a PostgreSQL. Přístup k údajům o psovi závisí na členství v domácnosti. Při obnově kontroluji vazby mezi účtem, profilem psa, událostí a souborem, který má vlastní úložiště.
+
+[Jak navrhuji zálohování a obnovu](zazemi.md) · [Jak vedu vývoj s AI](ai.md) · [Hana Dočekalová](../README.md)

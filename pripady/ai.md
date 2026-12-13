@@ -1,14 +1,16 @@
 # Jak vedu vývoj s AI
 
-**Příklad z DogTripu · návrh řešení, rozdělení práce a rozhodnutí o převzetí**
+Když dostanu výsledek od AI, pročtu si, co se změnilo, které situace prošly testy a co zůstalo mimo ně. V GitHubu porovnám změny se zadáním. U důležitých kroků si otevřu aplikaci a zkusím se dostat ke stejnému výsledku jako člověk, který ji bude používat.
 
-Při plánování výletu jsem po uložení nevěděla, kde ho zase najdu. Tlačítko oznámilo úspěch, ale já jsem před cestou potřebovala umět výlet otevřít i bez signálu. Rozdělila jsem proto situaci na dvě otázky. Kam se uživatel dostane po uložení? A co dokáže otevřít po zavření prohlížeče bez připojení?
+## Když se výsledek liší od reportu
+
+**[Dog Health](dog-health.md)** · Podle reportu se testovací zprávy podařilo importovat. Já se na telefonu nedostala ani k načtení fotografie nebo PDF. Proto při přejímce začínám už výběrem souboru v telefonu. Na konci potřebuji po přihlášení na jiném zařízení otevřít původní zprávu u správného psa.
+
+**[DogTrip Česko](dogtrip.md)** · U jedné verze hlásila AI 79 úspěšných testů. Po otevření mapy jsem na ní viděla jen zelenou čáru na mřížce. Při jiném průchodu jsem po uložení výletu nevěděla, kde ho zase najdu. Zadání jsem proto doplnila o konkrétní situaci před odchodem z domu a po ztrátě signálu.
 
 ## Co rozhoduji já
 
-Vybírám problém, porovnávám možné postupy a určuji chování aplikace. U delších úloh rozděluji práci mezi agenty. S Codexem řeším implementaci a automatizované kontroly, další pohled využívám pro nezávislou revizi. V GitHubu procházím změny a výsledky. U sporného výsledku se vracím k tomu, co se stane uživateli.
-
-V [původním článku na docky.cz](https://www.docky.cz/blog/openai-dots-kdyz-ai-prestane-cekat-na-zadani) popisuji, jak jsem se k tomuto způsobu práce dostala.
+Vybírám problém, porovnávám návrhy a určuji chování aplikace. Práci rozděluji mezi AI agenty, s Codexem řeším implementaci a výsledky nechávám nezávisle zkontrolovat. Když něco nesedí, popíšu, kde jsem se zastavila, co jsem očekávala a co se skutečně stalo. Podle toho změnu převezmu, nebo ji vrátím k opravě.
 
 ## Jak vypadá moje zadání pro vývoj
 
