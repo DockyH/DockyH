@@ -1,13 +1,17 @@
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="obrazky/portfolio/hana-m-en.jpg">
   <img src="obrazky/portfolio/hana-en.jpg" width="100%" alt="Hana Dočekalová. Customer needs and app design. Linux, automation and AI-assisted development. Screens from Dog Health and DogTrip Česko.">
 </picture>
+</p>
 
-[Portfolio PDF (Czech)](Hana_Docekalova_portfolio.pdf) · [Project index (Czech)](katalog.md) · [docky.cz](https://www.docky.cz/) · [Česky](README.md) · [Get in touch](mailto:h.docekalova@docky.cz)
+**When a tool I use at work falls short, I don’t wait for someone else to improve it. I design my own.**
 
-**Before I design a screen, I find out what the customer needs to accomplish.** I work with the people doing the job to identify delays and preventable mistakes. I turn those findings into requirements and test scenarios.
+At AmiHaTech, I lead web and mobile app development from technical analysis through deployment. I design user interfaces, APIs and data models. I develop with AI assistance, review the code and test the apps myself. I work with Linux and Bash, and use GitHub Actions to automate website tests and backups.
 
-I check AI-generated work against the brief, read the test results and try the app myself.
+Why does a client need a data export? If they compile the same report by hand every Friday, I suggest having the app generate it for them.
+
+[Portfolio PDF (Czech)](Hana_Docekalova_portfolio.pdf) · [Project index (Czech)](katalog.md) · [docky.cz](https://www.docky.cz/en/) · [Česky](README.md) · [Get in touch](mailto:h.docekalova@docky.cz)
 
 ## Dog Health · AmiHaTech’s flagship app
 

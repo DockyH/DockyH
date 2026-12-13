@@ -1,13 +1,17 @@
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="obrazky/portfolio/hana-m-cs.jpg">
   <img src="obrazky/portfolio/hana-cs.jpg" width="100%" alt="Hana Dočekalová. Analýza potřeb a návrh aplikací. Linux, automatizace a vývoj s AI. Ukázky Dog Health a DogTrip Česko.">
 </picture>
+</p>
+
+**Když mi pracovní nástroj nevyhovuje, nečekám, až ho někdo vylepší. Navrhnu vlastní.**
+
+V AmiHaTech vedu vývoj webových a mobilních aplikací od technické analýzy po nasazení. Navrhuji rozhraní, API i datový model. Vyvíjím s pomocí AI, kontroluji kód a aplikace sama testuji. Pracuji s Linuxem a Bashem. V GitHub Actions automatizuji testy a zálohy webu.
+
+K čemu zákazník potřebuje export dat? Jestli z nich každý pátek ručně sestavuje stejný přehled, navrhnu, aby ho aplikace připravila sama.
 
 [Portfolio v PDF](Hana_Docekalova_portfolio.pdf) · [Všechny projekty](katalog.md) · [docky.cz](https://www.docky.cz/) · [English](README.en.md) · [Napište mi](mailto:h.docekalova@docky.cz)
-
-**Než navrhnu první obrazovku, zjišťuji, co zákazník potřebuje vyřešit.** S lidmi z provozu hledám, kde ztrácejí čas a jakým chybám se dá předejít. Z jejich zkušeností vycházím při přípravě zadání a testovacích scénářů.
-
-Výstupy AI porovnávám se zadáním, čtu výsledky testů a sama si zkouším, jak se s aplikací pracuje.
 
 ## Dog Health · Vlajková aplikace AmiHaTech
 
